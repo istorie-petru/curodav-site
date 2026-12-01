@@ -1,0 +1,677 @@
+{
+ "web": [
+  {
+   "tag_name": "v5.1.5",
+   "name": "v5.1.5: Pineart comes along",
+   "body": "\n- Pineart sync: Settings, Syncthing takes Pineart's data folder as a third folder, receive only. New pictures, keywords, boards, links and graph rules come into Art on their own, and a change made in Pineart comes over unless the same thing was changed in Curodav. Deletions in Pineart are not carried over, and Pineart's password is never taken.\n- Art for the phone: `/api/v1` can edit pictures, keywords, categories, graph rules, boards, links and the profile, crop and add versions, use the bin and list look-alike pictures. A new link's title and cover are looked up from public addresses only.\n- Phone apps: one Curodav Mini token replaces the Files, Notes and Productivity ones.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.1.5",
+   "published_at": "2026-12-01T12:01:35Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.1.4",
+   "name": "v5.1.4: Bring your whole library",
+   "body": "\n- Syncthing: setting it up works with 1.x and 2.x (it failed with \"unknown flag --no-port-probing\"). `curodav-ctl` and the Docker image install it.\n- Library import: when a synced folder finishes, new books from the Calibre library and new songs are imported in the background, with progress on Settings, Library. A song with missing tags is named from its folders and file name. Settings, Library, Books has a job that looks up missing covers and authors online (Open Library, AniList for manga), filling only empty fields.\n- Safer sync: a synced Calibre folder never gets a new empty database of Curodav's own, a library that already holds books is not replaced by a synced one, and the server keeps what a sync deletes or replaces for 30 days.\n- Uploads: one file may be a quarter of the free disk space, between 512 MB and 4 GB (`CC_MAX_UPLOAD_MB` fixes it). The browser sends big files in 32 MB parts, so Cloudflare's 100 MB limit does not apply to them; `curodav-ctl update` raises nginx's limit from the second update on.\n- Explorer: files can be dropped into an empty folder.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.1.4",
+   "published_at": "2026-11-30T21:24:48Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.1.3",
+   "name": "v5.1.3: Edit in place, Markdown notes",
+   "body": "\n- Views edit in place: the edit windows for tasks, events, habits, contacts, library and glossary entries, transactions, accounts, tags, spaces, notebook properties, published lists, settings lists and University items are gone. A view's row opens where it is and looks like its text (no box, fill or pencil; pills keep their colour), a change saves as it is made (a pick at once, a text box when left or on Enter), Esc puts a row back, and New opens the view directly.\n- One field per row: a library entry shows title, author, type, original year, status, publisher, year, file, series, volume and ISBN for books, DOI for articles, keywords and space, and offers Find details only when adding; a contact has home and work phone and email and one website, address and profile; a transaction, a way of evaluating, a weekly class, homework, a course book and a semester have a row per field. An event's Where is one box: a link becomes the meeting link, anything else the place. Fields without a row stay stored.\n- Library: one entry is one edition with one file. Migration 99 (after a backup) turns every extra edition of an entry into an entry of its own, with its file, handle, note links and the note text that cites it. Any readable file (25 formats) or a link can be attached to any entry that is not a film or game.\n- Citations: a source gets a handle when first cited (editable, unique, migration 97), BibLaTeX export is keyed by handle, and a note cites with `[@` or the slash command Cite a source, with Ibid. and op. cit. worked out and a page box beside the new endnote.\n- Notes as Markdown: every note keeps its body as Markdown beside the block list (migration 98, after a backup), and the Markdown view is the main editor, with line numbers, list continuation, find and replace, folding, a slash menu and floating block controls. The phone apps read and save notes as Markdown.\n- Settings: one Connections page with a single code that connects every phone app, each with its own token (Plack, Sound and Pineart replace Media); settings that opened windows (reader, lookups, ratings, Find details, export, new passwords, backups) are edited on their pages. Phone apps check in for their own reminders, and their browsers then get no Web Push for them.\n- Explorer: a Bin window with restore, picture thumbnails and playlists in Music.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.1.3",
+   "published_at": "2026-11-30T20:33:53Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.1.2",
+   "name": "v5.1.2: Ready for phones",
+   "body": "\n- Phone apps: this release is the server for the Curodav Android apps (Files, Notes, Productivity, Media). `/api/v1` gains file browsing, search, recent files, thumbnails, streaming downloads, uploads, rename, move and a bin; task, event and habit writes; the whole notebook with offline-safe saves, history, journal weeks, sources, entries and pictures; the library with book files, covers, citations, reading places, highlights, bookmarks, ratings and statistics.\n- Pairing: a new token under Settings, API access is shown once with a link and a QR code that connect an app. New switches cover reading and editing files and the media library, and the page says which each app needs.\n- Rules: tasks and events written through the API take only existing tags from one space, habits are not changed as tasks, and University classes and exams follow the same rules as in the web app.\n- Music for phones: the track index, streams, covers, lyrics, plays, favourites, playlists by hand and by rules, collections and listening figures. A music folder that was never scanned is scanned on the first request.\n- Art: a new part of the Library that keeps pictures with tags and boards for the Media app, with a read-only importer for a Pineart folder. It has no web page yet.\n- Reader: a book with no saved web position opens at the fraction saved by a phone.\n- The server now installs the libraries that read music tags (mutagen) and draw the QR code (segno).",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.1.2",
+   "published_at": "2026-11-30T11:29:17Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.1.1",
+   "name": "v5.1.1: Explorer and file tree",
+   "body": "\n- Explorer: one page at `/explorer` replaces the Notebook and Library browsers (their old addresses open it). A folder tree with quick links (All items, Recent, Pinned), the disk (`/`), an Applications group (Notebook, Library with Music, Contacts, Finance, Accounts) and the Spaces with their tags; a list or grid in the middle with folders first; an information pane that edits titles, tags, status and year in place. One click selects, a double click opens, right click on an item gives its actions and on empty space a New menu that fits the folder. The address bar doubles as search, folders switch in place without a page load and are fetched ahead when the pointer rests on them, and each folder remembers grid or list. The View menu holds sorting (name, last edited, tag), item size, grouping and filters. Contacts, Finance and the Accounts vault live in the explorer and left the sidebar.\n- File tree: `files/` next to the database is laid out like a home computer. Home has Documents (every note as Markdown, book entries and their files, other library kinds, contacts as vCards, finance as monthly CSV files), Music, Pictures, Videos and Downloads; Applications opens each app; System shows backups, logs and the vault file. The copies are read-only and kept current every two minutes or from Data, File tree; a local build links real files where they are, a server copies them in. Home takes uploads by drag and drop, new folders, renames, moves and deletes into a bin.\n- Viewers: files open in windows: a text editor for Markdown, LaTeX, text and code with highlighting, line numbers and settings; a picture editor with rotate, flip, a crop box with shapes and resize; a video player with its controls in the footer and in full screen; books, comics and PDFs in the reader; audio in the player bar.\n- Music, part of the Library: one music folder, `libraries/Music` next to the database, indexed into artists, albums with covers, genres and recently added; a player bar that keeps playing across pages; tags edited from the information pane; an album filled from MusicBrainz (now a Find details source) with its cover. Tags are read with mutagen.\n- Libraries from your computer: Curodav runs its own Syncthing to sync the music folder and the Calibre library both ways with your computer, paired and set up in Settings, Library, Sync from your computer.\n- Notebook: export to PDF through Texign, LaTeX or Markdown, one document or one file each; a print view; a calmer editor design (justified 70-character column, quieter blocks, timeline with a date column); a contextual toolbar (selection bubble, block handle, undo and Insert at the top); figures as a grid of pictures that can be resized and reordered.\n- Modules: a module declares its routes, file types, worker process, migrations, search and dashboard widgets in one place; services named in `services.toml` beside the database (for example Jellyfin) can be started, stopped and watched from Settings, Modules.\n- Settings and header: the page header lost its menu button and title (the sidebar's own toggle is at the top of the ribbon), and keeps a back chevron on pages with a parent. Settings, Library is two short cards of rows that open windows; exports moved into the Notebook, Library and Accounts settings.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.1.1",
+   "published_at": "2026-11-28T15:37:48Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.1.0",
+   "name": "v5.1.0: Vault, spaces and tags",
+   "body": "\n- Accounts: a new module that keeps logins, identities, cards and other secrets in an encrypted KeePass vault (KDBX 4 with Argon2id and ChaCha20, KDBX 3.1 read), opened with a master password and an optional key file. Entries have types with their own fields (the KeePass fields can be added from a menu), a history of every change, a bin, one-time codes, password health and a generator whose rule is set once in Settings. The vault page has a right sidebar with the spaces, health, search and menu; several entries can be selected, moved, changed together, binned or restored. A changed password offers an Undo toast. The vault locks after a set idle time, detects and merges edits made by another program, keeps dated copies, holds secrets sealed in memory and keeps its throttle of wrong tries across restarts. The vault is never reachable through the API or MCP.\n- Spaces and tags: the shelf is gone as a data model. A tag belongs to exactly one space, and every item keeps its own space, so when its tag is deleted its pill shows the space's icon, colour and name. Tags from two spaces on one item are refused. Settings has one Tags page and form; the sidebar lists every tag of a space; an old shelf or tag address opens the space page filtered by the tag. Notebook folders are spaces with the tags as sub-folders, and a note may carry several tags. Tasks and Contacts group by space or tag. Calendar and contact sync send tag names in CATEGORIES and the space in `X-CURODAV-SPACE`. The API and MCP speak of spaces and tags; old backups still import. Migration 95 turns shelves into tags and keeps every item's space.\n- University: the semester is a code that its discipline tags carry, and the semester page is a top-level University app at `/university` (renamable in its settings), with discipline pages at `/university/disciplines/<name>`. Old addresses redirect.\n- Library: an attached file can name its language, which reading aloud, lookups and Calibre follow. Entries belong to a space instead of carrying tags, keywords are a search-and-add dropdown, and the `shelf:` search term is gone.\n- Modules: Notebook, Library and Finance can be switched off like University and Accounts, on a Modules page of their own. An existing installation keeps them on; a new one starts without them. A module that is off has no sidebar entry and no pages, and its data is kept. Migration 96.\n- Settings: the hub groups are Account, Preferences, Modules, Apps, Organise and System, and each app has one settings page holding its own settings (default currency under Finance, event reminder and length under Calendar, auto-archive under Tasks, note tag and folder templates under Notebook, quiet hours under Notifications). The Defaults page is gone. Every page uses the same sections of rows with equal-width controls; tables have rows of one height with titles that end in dots and a three-dots menu. Calibre, Backups (now a table of kept copies with a Back up now button), Data, Logs, Academic, Accounts (which can unlock the vault in place) and the Notebook lists of entry types, subjects and fields were reworked to match.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.1.0",
+   "published_at": "2026-11-22T15:20:30Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.15",
+   "name": "v5.0.15: Library and reader",
+   "body": "\n- Library: one list, reading first and the rest by title, as a table or cover cards, showing as many works as fit the window, with a pager under it that swaps pages in place. Clicking a work opens its window (status, rating, year, publisher and ISBN edit in place); Read, Edit and Delete are in its menu. Search and filters are one split window with a live list of matches. Add books takes several files at once and reads their title and author.\n- Reader: EPUB, MOBI, AZW3, FB2, PDF and comics (CBZ, and CBR and CB7 converted to CBZ) in a page reader built on foliate-js and PDF.js, in the manner of Foliate: two justified columns or two pages with the first alone, a progress bar with chapter marks, right-to-left manga, full screen, touch and keys. Word, OpenDocument, RTF and text books are converted once to EPUB with Calibre. Highlights in five colours with notes edited in the sidebar, bookmarks, search with context, chapters, citation, Define, online lookups, read aloud from the open page (the browser's voice or espeak-ng on the server) and OCR for scanned PDFs. The reader remembers where you stopped. Its settings, lookup sources and the library maintenance actions are in Settings, Library, which is now a short list of rows that open windows.\n- Notebook: a quote's toolbar can fill it from a book highlight, with its citation, and the book joins the note's bibliography. Editor.js is removed; Tiptap is the only editor, and a note it cannot hold opens read-only with a convert button.\n- Calibre: the import runs once at a time in the background and links a book to a matching entry instead of copying it, which caused the duplicates of large imports. Settings, Organise, Calibre lists the differences between the library and Curodav with a fix for each; maintenance actions (check and remove duplicates, reimport the list or metadata, write metadata to Calibre) run with a progress toast.\n- Reading statistics in the backend (`/library/stats`, `/api/v1/library/stats`): time read, progress, books finished, streaks. Goals are left for the habits feature.\n- `curodav-ctl` installs Calibre, LibreOffice Writer, poppler-utils, ocrmypdf with tesseract and espeak-ng when missing; `install --ocr --langs=eng+ron` adds OCR languages. `install --voice --voices=en_US-lessac-medium,ro_RO-mihai-medium` adds natural read-aloud voices: Piper in its own service on 127.0.0.1, used for each book in its language, with espeak-ng as the fallback; a reader setting can prefer the browser's voices. The Docker image includes ocrmypdf, tesseract and espeak-ng; Calibre and LibreOffice are left for you to add. Migrations 86 to 90.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.15",
+   "published_at": "2026-11-21T13:19:23Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.14",
+   "name": "v5.0.14: Subjects and book search",
+   "body": "\n- Academic: an event of a way of evaluating (an exam, a test) can be moved to another day. The window kept a hidden old end date, so any later date saved the error \"The event ends before it starts\"; a moved event now keeps its length in days.\n- Notebook: entries have a Subject, a coloured pill such as Archeology or Ancient Greece. Subjects are created, recoloured, renamed and deleted (only when no entry uses them) in Settings, Notebook, under the Table dropdown's new Subjects view. The Subject field of the entry window picks one or types a new one. The Entries page groups by type and then by subject (Person Archeology, Person Ancient Greece, Term Archeology, then the entries with no subject) and has a Subject filter; the entry's view window shows its subject.\n- MCP and API: footnotes in `create_note` and `edit_note` Markdown can cite a library source. A definition written `[@citation-uid, page]` becomes a generated note in the citation style of Settings, the first citation in full, then Ibid. or op. cit. by position, and the source joins the bibliography; `[cf. @uid]`, `[idem @uid]`, `[passim @uid]`, `[full @uid]` and `[apud @uid in @uid]` force a kind.\n- MCP and API: new tools `search_book`, `book_contents` and `read_book` (and `/api/v1/citations/{uid}/book/...`) search a library entry's book by words, phrase or regex and read the passage around a hit, without sending the book. EPUB, text and FB2 are read in Python, PDF with `pdftotext`, other formats through Calibre's `ebook-convert` when present; the Docker image now includes poppler-utils. One call returns at most about 6,000 characters and one token at most 60,000 an hour per book. The index is a rebuildable `book_search.sqlite` next to the database. `list_entry_subjects` and a `subject` filter and field on the entry tools were added; nothing in the API or MCP can delete an entry or a note.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.14",
+   "published_at": "2026-11-11T11:54:17Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.13",
+   "name": "v5.0.13: Academic semester shelf",
+   "body": "\n- The University module is now Academic. Its semester page belongs to the semester shelf (`/labels/<shelf>`), so the space that holds the shelf stays an ordinary space for any shelves and tags. The semester window has a Space field; a new semester has no space until one is picked, and the module never creates or restyles a space. Discipline pages moved to `/labels/<shelf>/disciplines/<name>`, and the old addresses redirect. Migration 84 renames the stored keys, gives spaces that held the study page their default page back and pins the current semester shelf.\n- API and MCP: the university tools are now `academic_*` (the old names still work for one release), the semester tool takes a space, and a new `save_entry` tool adds and edits notebook entries under the notes write scope. Nothing in the API or MCP can delete a note or an entry.\n- Notebook: the Citations folder is gone from the notebook browser.\n- Pages: the summary line is gone from group and shelf pages; the contacts widget shows only name and email; the Teachers column of the Academic settings shows contacts with their avatar, and text columns in settings tables keep their own width.\n- Timings: every page now reports how long it takes to open (and to open with Back), how much was waiting for the server and how much was the browser. Radicale timeouts and sync runs over 30 seconds are written to the log.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.13",
+   "published_at": "2026-11-10T20:19:08Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.12",
+   "name": "v5.0.12: Photos and exam clashes",
+   "body": "\n- View windows: the people of a task or event show their real contact photo in the avatar, with the colored initial only for a contact who has none.\n- University: an exam on a course sheet that overlaps a class marks that class cancelled (noted \"Exam: ...\") and the calendar hides it; moving or removing the exam lifts the cancel, and a class you marked by hand is left alone.\n- Settings, Organise: the University shelf opens in the normal shelf window, where its look, space and name can be changed (the semester follows a rename). Its tag list is read only, and each discipline tag opens the discipline edit window, also from the Tags list.\n- Entry types: a Detection dropdown in the add and edit windows picks how entries of that type are found in a note: Exact (the whole name only), Relative (the name and its inflected forms, as before) or Allow abbreviations (also shortened names, so Abraham Louis Lincon is found as A.L. Lincon or A. L. Lincon). Existing types stay Relative; the dotted links in the editor follow the same forms.\n- Header back arrow: goes one level up (Settings, Defaults to Settings) and opens the parent on the view and query it was last on in this tab.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.12",
+   "published_at": "2026-11-10T12:44:36Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.11",
+   "name": "v5.0.11: Editable view windows",
+   "body": "- View windows: task, event, class, exam, contact, habit, library entry, glossary entry, space and shelf windows read as one quiet table of 44px rows. Quick fields are edited in place with the app's own components and no frame: due date, status, description, location, notes. The editor closes after a save, on Escape or when you click away, and a saved value is kept when it is opened again.\n- The footer of a view window is one primary Done button whose arrow holds Edit fields and the actions of that object: Mark done, attendance marks, Way of evaluating, Grading, Attach to a way of evaluating, Call, Email, Mark today done. Delete is a labelled button; for a repeating event it splits into this event, this and the following, or all.\n- Exam items made by a way of evaluating open in the normal edit form, so their description, reminders and contacts can be edited; the date stays on the course sheet. Linked events and tasks are compact rows with the date on the right and past items gray. The contact window lists every phone, email, website, address and profile as a row and shows the nickname beside the name. The library entry puts its cover on the right.\n- Habits: a new Mark today done action that never toggles a day back.\n- Notebook editor: Backspace in an empty paragraph after a list removes it and goes to the end of the list; clicking below the last block adds a paragraph there; empty table rows no longer shift by a column; table actions are one Table menu (with a header column); timeline colour, Details (date, description) and entry controls were reworked.\n- Notebook browse: the folder readme is gone, the agenda and pinned notes are one block, and the subfolders of a shelf are rows above the notes with a folder icon.\n- Phones: the Add button of the bar and the sidebar opens the add window of the page you are on.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.11",
+   "published_at": "2026-11-09T19:56:03Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.10",
+   "name": "v5.0.10: Marked present, cancel class",
+   "body": "\n- University attendance: a new state, Marked present, for a class that was missed but written as present by the teacher; it is not an absence. The attendance menu of a class offers Cancel class again (the class stays on the calendar, faded). Both states reach the API and MCP through the class status.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.10",
+   "published_at": "2026-11-06T04:56:56Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.9",
+   "name": "v5.0.9: Library page, safe note saving",
+   "body": "\n- Library: one page that lists entries only when searching, with key:value search; Find details and cover editing live inside the entry window, with sharper covers. Settings: editable sources, help for the book library, a Games kind, and no custom kinds.\n- Note editor: saves can no longer be refused or freeze after a title, tag or property change. Text is kept in the browser as it is typed and sent to the server within 0.6 s, saves run one at a time, and the last typed text is sent when the page changes or closes. What a save replaces is kept in the note's history, saves and load failures are logged, and a note that fails to load is never opened empty.\n- University: the course sheet is one roomier page; attendance shows a percent; grades and absences have their own windows with tables; the bibliography is backed by the library; timeline actions and the month line were reworked. Classes are never deleted, made-up classes can be moved, attendance survives timetable edits, and the items of a way of evaluating are edited and attached on their own. Eliminatory ways count as failed until passed; topics leave the API and MCP.\n\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.9",
+   "published_at": "2026-11-05T17:38:02Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.8",
+   "name": "v5.0.8: One-column course sheet",
+   "body": "\n- Course sheet: the sections (Identification, Teaching, Content, Examination) are stacked in one column, and each way of evaluating has an edit button of its own.\n- An exam's deadline task can no longer be moved from the task form; the date of an exam is changed on the course sheet.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.8",
+   "published_at": "2026-11-02T19:30:51Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.7",
+   "name": "v5.0.7: Uniform cards, discipline fix",
+   "body": "\n- Fix: a discipline page no longer crashes when the timetable slots have teachers (a missing import in the course sheet code), and a test now renders every view of such a discipline.\n- Cards: the University and Library cards use the app's own tile look, a soft filled surface with no border, the app's card corner radius and the filled card's lift on hover; the exam card and the discipline-coloured cards are the filled style with white text.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.7",
+   "published_at": "2026-11-02T18:05:54Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.6",
+   "name": "v5.0.6: Backups and undo",
+   "body": "\n- University group pages: the Overview keeps the next class, examination and due card with the timetable; the Disciplines view is tall cards in each discipline's colour, sorted by colour then name, with the next exam and the next task; the Examination timeline has a header per month.\n- University discipline page: Overview, Course sheet, Bibliography and Examination. The next class card flips between the lecture and its time, the timetable is a card, and the classes table moved to the Overview with quick attendance for any class, in advance too, and a way to clear a mark. A class on a date of its own can be added (a make-up or extra class). Moving a class in the calendar cancels it and makes up a new class; exams cannot be moved outside the course sheet. Classes no longer carry competences, only planned content and what else was covered; the attendance note is gone.\n- Course sheet: the one place to edit the timetable (weekly lectures, seminars and labs), the absences allowed, the summary and the ways of evaluating. Teachers come from the timetable and are tagged from it; the earlier sheet teachers move to the timetable in migration 67. Objectives and prerequisites are no longer asked for; the timetable editor left Settings. Edit buttons of an exam or class open the course sheet or its window instead of the plain event form.\n- Undo history: every change a connected app makes through the API or MCP is saved as a snapshot (notes, library entries, semesters and whole disciplines), and Settings > API access has an Undo for each, which first checks that nothing has been changed since (migration 81).\n- Automatic backups: the data is backed up at 10:00, 18:00 and when the server starts, and kept for a week. Settings > Backups shows them on a timeline, compares one with the data now, and restores everything (after typing a confirmation) or only one note or discipline.\n- Recent activity (API access): one log-style card per visit, with who and when, opening to a short line per call with what and where (migration 82).",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.6",
+   "published_at": "2026-11-02T17:12:46Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.5",
+   "name": "v5.0.5: Exam timeline",
+   "body": "\n- University: the Examination page is a timeline of every exam, deadline, homework and reading in date order, with today marked and the undated last. The weekly timetable is one general week at the height it needs, with solid class blocks and no scrolling, and the cards are smaller.\n- Notebook editor: a note the new editor cannot hold (raw HTML, unknown blocks, heading level 6, styled text) shows a banner with a Convert to the new editor button. It strips the markup that cannot be held, lowers level 6 headings to 5, removes blocks that cannot be held (and says which before it does) and keeps the earlier version in the note's history.\n- Switches: a switch toggles when clicked anywhere on it, not only on the thumb.\n- API access: tokens, addresses and connection details have Copy buttons.\n- MCP library: a connected assistant can list library entries and their tracking, and create a single note, rename it, tag it and set its properties. Contacts are no longer part of the API.\n- Radicale sync: the per-item lookup is skipped when the collection was just listed.\n- README: the Everyday commands section says that updating also refreshes the curodav-ctl script itself.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.5",
+   "published_at": "2026-11-02T11:28:19Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.4",
+   "name": "v5.0.4: Finer access, clearer switches",
+   "body": "\n- API access: a token holds five separate permissions (read notes, entries and the library; read tasks, events and contacts; read university; edit notes; edit university), each a switch in the token window. A token's permissions can be changed after it is made, from the edit button in its row, and the table shows what each one may do. An app connecting through the sign-in page gets the same switches, and nothing is granted when they are all off. A request outside a token's permissions gets 403, and MCP lists only the tools a token may use.\n- University over MCP: with the edit university permission, a connected assistant can save a semester and disciplines, fill a discipline's course sheet and its own fields, set lecture and seminar teachers, add weekly classes to the timetable, add or change a way of evaluating with its exams, set the planned topics, and add readings and homework. Each edit goes through the same checks as the University windows. Reading a discipline now includes its course sheet, topics and the ids these edits take.\n- Switches: an on switch fills with the accent color and a white thumb, so on and off read apart in both themes.\n- Saving feedback: a switch or dropdown that saves as soon as it changes shows a \"Saved\" toast once the page is back, and a window's save message (such as \"Access saved\") stays visible when the page reloads to show the change.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.4",
+   "published_at": "2026-11-02T10:40:32Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.3",
+   "name": "v5.0.3: Calmer editor",
+   "body": "\n- Notebook editor, leaving blocks: Enter adds a paragraph to a quote, and Enter on an empty line (or Ctrl+Enter anywhere in a quote, callout, timeline, table, code block or list) leaves the block. A second Enter leaves a callout, Enter on an empty timeline item leaves the timeline, and Backspace in an empty callout, timeline item or quote source removes it.\n- Notebook editor, lists: Backspace at the start of an item with text takes it out of the list (or one level out when nested), and the list buttons remove the bullets, numbers or checkboxes of the whole list when the list is already on.\n- Notebook editor, timeline: the description is optional, and the toolbar adds, deletes and moves items and deletes the timeline.\n- Notebook editor, tables: while the caret is in a table, a grip above each column and beside each row selects it and plus buttons at the edges add a column or row. Enter moves to the cell below and adds a row at the end, columns resize and can be aligned left, center or right, and these are saved with the note (legacy alignment is kept).\n- Notebook editor, keyboard: Tab and Shift+Tab indent code, Backspace turns a heading into a paragraph, Escape selects any block, Ctrl+A selects the current block before the note, and Ctrl+K, Ctrl+Shift+H, Alt+Up and Down and Ctrl+D link, highlight, move and duplicate.\n- Notebook editor, saving: a failed save retries by itself and when the connection returns, leaving with unsaved changes (or with a note too large for a closing request) asks first, and the note is converted only when it is saved instead of on every keystroke. A read-only note shows a banner that says why.\n- Notebook editor, adding blocks: typing `/` on an empty line opens a slash menu (headings, lists, quote, callout, timeline, table, code, divider, figure, endnote, link to a note) that filters as you type and works with the arrow keys, Enter and Escape. The toolbar no longer has an Add menu; it only edits what is there.\n- Notebook editor, toolbar: the controls for what the caret is in (table, timeline, quote, callout, figure, link, text color) follow the other editing icons on the same row, and start a second row of the same bar only when they would not all fit. Colors and the callout type are chosen from a dropdown. On a wide window the toolbar wraps onto more rows (its bar grows to hold them) instead of scrolling; on a phone, inside such a block, only that block's controls show, with a button to bring the rest back. The timeline's add button reads \"+ Entry\".\n- Notebook editor, hints: every empty field of a custom block (timeline date, title and description, callout, quote source) shows its hint as faint text.\n- Journal: the week jump is a navigator like the calendar's, with an arrow to the week before, the open week's name, an arrow to the week after and a \"This week\" button.\n- Page header: the bar has roomier spacing at normal widths; when its controls or title run out of room the spacing is the first thing to shrink, before the title is cut or anything moves into the ... menu.\n- Notebook editor, spacing: paragraphs sit closer, list and quote indents share one value, and the legacy table and list stylesheets no longer load for the new editor.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.3",
+   "published_at": "2026-11-02T10:40:30Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.2",
+   "name": "v5.0.2: Safer note conversion",
+   "body": "\n- Notebook conversion: notes written by the former editor keep their content when opened. Lists whose items were stored as plain text no longer open empty, old separate checklist blocks become task lists, a note with an empty table no longer fails to open, a timeline date containing `&` no longer forces the note read-only, and a plain highlight no longer gains an empty class. The round-trip tests cover each case.\n- Journal: the week jump (the week before, this week, the week after) now sits in the header bar of a journal note and of a year folder instead of in its own row under it.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.2",
+   "published_at": "2026-11-02T10:40:29Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.1",
+   "name": "v5.0.1: Cards and calmer windows",
+   "body": "\n- Cards: the University and Library pages use one widget card (a quiet label, a title, a muted line, an arrow that opens something), equal height in a row, with one gradient card at most per page for something urgent. List sections and the course sheet are plain, without boxes.\n- University: the space has Overview, Disciplines and Examination (exams and work merged); the Attendance view is gone. A discipline has Overview, Course sheet, Classes (contents and attendance together), Bibliography and Examination. Windows show only the essential inputs, with the rest under Details; an evaluation starts with a name, a weight and the exam date; weekly hours left the course sheet and long names get initials on the timetable.\n- Class and exam windows: attendance replaces the delete button as a menu (missed, excused, cancelled, made up, delete); a class shows what it covers and the next class, an exam shows its way of evaluating and every step. Class contents are no longer written into the event description. The header add button on a discipline is a menu for the view that is open, and a new homework asks only for a title and a due date.\n- Library: Now (the default) and All are views in the header bar and share search and filters; Now is a grid of covers. Tracking is the status alone. Rating is one rating, or one per criterion when Advanced rating is on in Settings (the overall is their mean). The book window shows title, author, type, status and rating, with everything else, including a file or link, under Details. A work can belong to a series (migration 64).\n- Add: the sidebar has one Add button above Settings that opens the find-or-add window; each page's own add button sits in its header, and the add buttons inside pages and empty states are gone.\n- Notebook: Citations is a table of title, author and keywords from the Library; entries match inflected words (magazin matches magazine and magazinul, not magazinare); the entry window lists short text and sections first and references last; the journal offers a jump to the week before, this week and the week after; a new note from a subfolder takes the subfolder as its tag; a note no longer asks for an author.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.1",
+   "published_at": "2026-11-02T10:40:28Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.0.0",
+   "name": "v5.0.0: Media library",
+   "body": "\n- Library: books, manga, films, series, anime and your own kinds in one place, with status, ratings (one rating, or one per criterion), covers, Find details from public services, tags and shelves, and a Now page of what is being read and watched (migrations 60 to 63).\n- Books and manga live in a Calibre library you choose: editions are Calibre books, uploads are formats, and changes made in Calibre or Calibre-Web are read back. An OPDS catalogue serves the books to e-book readers, signed in with HTTP Basic over HTTPS or locally.\n- Media lists in open formats: MyAnimeList XML for anime and manga, Letterboxd CSV for films, JSON for everything, and import of the same.\n- A note can cite one edition of a work; the bibliography reads publisher and year from it.\n- API and MCP read what is being watched and read, with tracking and ratings on citations.\n- `curodav-ctl install --library` sets up the book library folder; the TMDB key is kept with the secrets, outside the database.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.0.0",
+   "published_at": "2026-11-02T10:40:26Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.9.0",
+   "name": "v4.9.0: University and API access",
+   "body": "\n- University: a setup page with a click-to-add timetable, Exams, Attendance and Work views, attendance (missed, excused, cancelled and made-up classes), entry conditions and grades per way of evaluating, quick disciplines and defaults (migrations 65 and 66).\n- API and MCP: personal bearer tokens, an OAuth 2.0 server for Claude connectors (discovery, registration, PKCE, rotating refresh) with consent behind the login, full-text search, read tools, and write tools for notes with a revision check, protected custom blocks and restorable earlier versions (migrations 78 to 80). Settings, API access manages tokens and shows activity.\n- Notebook editor saves name their revision: a stale save is refused with a Reload toast, and editor saves keep note versions.\n- Modals and inputs: keyboard for dropdowns, menus and pickers, a discard question on unsaved windows, a collapsible split pane, an upload input and one font size in every modal; hint text and reference tables are gone from windows.\n- Defaults page for quiet hours, calendar view, event and class reminders, habit reminder, the note tag and where Tasks opens. Spaces choose whether the sidebar lists shelves or tags (migrations 73 and 74).\n- Contacts list is A to Z with tag pills and Group by; Tasks group by date sections; global search reaches notes; the Notebook home lists the five most recent notes; the contact form has a plain Birthday field with a Year unknown switch.\n- Styles: duplicate card, pill, tag and checkbox rules merged into shared classes and unused rules removed.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.9.0",
+   "published_at": "2026-11-02T10:40:25Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.8.7",
+   "name": "v4.8.7: Editable managed items",
+   "body": "\n- University: the description of a class or an exam can be edited in the calendar and on the task page. The title can too, and a new title is applied everywhere: to every class of the slot, or to the exam's event and task together and to its entry in the evaluation. The edit forms say so under the title.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.8.7",
+   "published_at": "2026-10-27T21:18:40Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.8.6",
+   "name": "v4.8.6: Classes and timetable",
+   "body": "\n- Contents: the edit window of a class also holds its date, start and end time and room, and a delete button, so one lecture or seminar can be moved, given another room or removed without touching the rest of its slot.\n- Deleting a class, from Contents or from the calendar, now changes the weekly slot itself instead of leaving a gap in it: the earlier classes keep a rule that ends before the deleted one, the later ones become a slot of their own with the same kind, and the timetable still lists one slot. Other repeating events in the calendar behave as before.\n- Timetable edits: changing the kind, the day or the hour of a slot after some classes were held no longer leaves the past classes as a second timetable row or drops them from Contents. The held classes stay as they were and the rest follow the new slot. An edit that leaves nothing to change now says so instead of doing nothing, and editing a whole slot before term keeps the class it started from (migration 42).",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.8.6",
+   "published_at": "2026-10-27T18:10:58Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.8.5",
+   "name": "v4.8.5: Evaluation details",
+   "body": "\n- University: Other tasks and events on a discipline now lists only what is tracked nowhere else. Repeating events (the timetable), habits, and anything linked to an event or task, such as exam and homework dates, are left out because they show under the timetable and evaluation.\n- Evaluation: a way of evaluating has an icon button beside its weight that marks it as an elimination round. The weight is greyed out and left out of the 100% check, and the card says Elimination instead of a percentage. A short notes line under the type and weight holds an estimate or remarks.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.8.5",
+   "published_at": "2026-10-27T16:59:18Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.8.4",
+   "name": "v4.8.4: Semester shelf",
+   "body": "\n- University: the semester window has a Shelf dropdown showing the shelf that holds the semester. A new semester can take over a shelf you already have (its items stay, its tags become the disciplines) or create one from its name, and an existing semester can be pointed at another shelf. Shelves managed by a module or already used by a semester are not offered.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.8.4",
+   "published_at": "2026-10-27T11:29:11Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.8.3",
+   "name": "v4.8.3: Shelf merge",
+   "body": "\n- Shelves: a shelf can be merged into another from its row in Settings or from its own page. Its items and tags move to the destination and the shelf is removed. The merge picker used to post to an address that does not exist, which is fixed.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.8.3",
+   "published_at": "2026-10-26T21:24:23Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.8.2",
+   "name": "v4.8.2: Tag merge and safer sign-in",
+   "body": "\n- Tags: a tag can be merged into another from Settings, Tags. Every item carrying it gets the destination instead and the tag is removed; a shelf keeps at least one tag.\n- Safer sign-in: passwords are hashed with 600,000 rounds and older hashes upgrade the next time you log in. Each login is recorded, so logging out ends it and Settings, Your profile has a Sign out everywhere button. The signing secret, password hash and recovery token now live in an owner-only `secrets.json` next to the database, so a backup of the database no longer carries a way to log in (one data step moves them, after a backup).\n- Smaller data: banner images are stored as files in a `banners` folder next to the database instead of inside it (one data step moves them, after a backup), and older pre-migration copies beyond the newest three are compressed.\n- Curodav names: settings can be given as `CURODAV_...` (for example `CURODAV_DB_PATH`); the old `CC_...` names still work. The login cookie is now `curodav_session`, which logs you out once. New installs keep their data in `~/.curodav/curodav.sqlite`; an existing `~/.command_center_web` keeps working, and `scripts/move_data_folder.py` moves it after a backup. The old app name is gone from the login page and the feeds.\n- One description everywhere (README, package files, app manifest) and the README now uses spaces, shelves and tags and explains the name.\n- When both the old and the new data folder hold a database, the old one is used and a warning is logged, so an update never opens a stale copy.\n- Two stray files (`curodav.db`, `encrypted.data`) are no longer tracked, and a core test now rejects SQL built from strings outside a reviewed list of files.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.8.2",
+   "published_at": "2026-10-26T21:16:44Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.8.1",
+   "name": "v4.8.1: University, evaluation and library",
+   "body": "\n- University follow-up. A discipline has its own page with the views Overview, Course sheet, Contents, Bibliography and Examination, and the disciplines of the current semester are listed under the University space in the sidebar. The space page shows four widgets and the weekly schedule; the Disciplines view is a card per discipline. The course sheet has Identification, Teaching and Content sections with typed fields, repeatable rows and fields of your own, and a semester has a credits target. Windows save at once and a short toast says what was removed or replaced.\n- Examination: exams are replaced by ways of evaluating. A way has a name, a type, a weight, optional components and its own events (a start and an end) and tasks (a deadline), added with the plus button of the Examination page and shown as coloured cards. Nothing is added by itself, so continuous assessment is only a weight. Tasks and events made by hand under a discipline are listed below with edit and delete. Existing exams become ways with one milestone each (migrations 35 and 36).\n- Editing a timetable slot changes only the classes from today on, and a toast says that past classes were not moved. The semester is picked and created in Settings, University; the header menu is gone.\n- Library: the citation library moved out of the Notebook to its own page with its own sidebar entry, and its pages highlight it in the sidebar. A book has editions, each with a link or a stored PDF, a status, a rating, keywords and a DOI. The list is searched on the server with full-text search and pages by keyset, a duplicate is caught before saving, deleting a book shows where it is used, and a discipline's bibliography points at library books with a page or chapter (migrations 34, 40 and 41).\n- Modules are turned on and off in Settings, General. `CC_MODULES` still forces one on for a run.\n- Updates are safer. The migration runner refuses a database that a newer release has migrated, backs up with SQLite's own backup, rolls a failing migration back and names the backup. `curodav-update` (the same as `curodav-ctl update`) tries the pending migrations on a copy of the database first, snapshots the data, and rolls code and data back if the health check fails. `curodav-update --revert` restores that snapshot together with the previous release.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.8.1",
+   "published_at": "2026-10-26T20:52:32Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.8.0",
+   "name": "v4.8.0: University module",
+   "body": "\n- University module: turn it on with `CC_MODULES=university`. Settings, Modules, University describes a semester: its dates and class end date, its disciplines (a tag each, with colour, icon and teachers) and, for each discipline, its timetable, syllabus, exams and readings. Classes are real repeating events, an exam is a task plus an event, a reading is a task, and a teacher is a contact. Anything that creates many rows shows a preview first. A discipline or the whole semester exports to and imports from a versioned JSON file.\n- Study page: a shelf set to the Study page type shows the week by discipline colour, exam blocks with a countdown, the next class, readings due, quick add on each day, and a note for each class made from a Lecture template.\n- The Back chevron in a modal header now goes back to the previous window instead of leaving the page.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.8.0",
+   "published_at": "2026-10-25T19:38:45Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.7.0",
+   "name": "v4.7.0: Modal contract and groundwork",
+   "body": "\n- Modal windows: every modal is now built from one skeleton, so the same things sit in the same places. The header has the Back arrow (only when the window was opened from another), the title and the close button. The footer has Cancel or Done on the left, then one Archive and Delete button, then the one filled button on the right. Back always returns to the previous window and Cancel always closes. New objects say Create and existing ones say Save. The Settings pages and a few special dialogs keep their own layout.\n- Archiving is manual: a shelf deadline no longer archives the shelf. Archive and Restore are the only ways, and restoring keeps the deadline.\n- Tasks and events link to each other with a kind (related, work session or exam). The task edit window has a Linked events field and the event edit window a Linked tasks field, and both detail windows list the links. One data step names the kind of existing links (it takes a backup first); work session hours, difficulty and titles are untouched.\n- Groundwork for modules: a shelf can be marked as managed by a module, which makes it read only in Organise and refuses changes from anywhere but that module's own settings, including from sync and the API. Modules can register their own page type and Settings entry, and a University module exists in the code but is off and shows nothing. A new data step adds its tables.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.7.0",
+   "published_at": "2026-10-25T19:38:44Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.6.2",
+   "name": "v4.6.2: Tag colours and task list",
+   "body": "\n- Repeating events: every occurrence now carries the event's tags, so the tag colour shows on all of them, not only the first. Occurrences added later copy the tags too, and a data step fixes existing series (it takes a backup first).\n- Tasks list: tasks are grouped under their shelf, with a sub-heading per tag when a shelf has several. A shelf header is plain text linking to the shelf page, and tag pills link to that page filtered by the tag. A date due within two days, or overdue, gets a small exclamation mark and red text.\n- Notebook: a shelf folder shows a sub-folder for each tag its notes carry, and a sub-folder lists only that tag's notes.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.6.2",
+   "published_at": "2026-10-24T13:46:45Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.6.1",
+   "name": "v4.6.1: Tag move, projects as tags",
+   "body": "\n- Tags: each row of the Tags table has a Move action that opens a window to file the tag under another shelf. Items keep the tag and follow it to the new shelf. A shelf keeps at least one tag, so its last tag cannot be moved.\n- Projects are now tags: every remaining project becomes a tag on a new shelf called Projects, which takes the farthest of their deadlines. The Projects table in Settings, the Convert to project action and Auto shelves are gone, and any shelf can have a deadline. One data step runs at the first start (it takes a backup first).",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.6.1",
+   "published_at": "2026-10-24T12:32:05Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.6.0",
+   "name": "v4.6.0: Spaces, shelves and tags",
+   "body": "\n- Spaces, shelves and tags: groups are now called spaces and labels are called shelves. A shelf belongs to one space and holds one or more tags; a tag is the only level you put on an item. One Tag dropdown replaces the Label and Project pickers on tasks, events, notes, contacts and transactions. It only picks existing tags, and tags are made in the Tags section of a shelf's edit window, where each tag has its own name, colour and icon. The first tag of a new shelf has the shelf's own name.\n- Tags look their own: pills, agenda icons, board cards and calendar colours use the tag's colour and icon, and tag pills never link anywhere. A shelf page groups its tasks by tag and has a tag filter; the Calendar and Contacts filters list tags. Settings has a Tags view under Organise listing every tag with its shelf, look and use.\n- Projects are retired as a model: a deadline sits on the shelf, and a passed deadline archives it once a day. A shelf is Active or Archived, restoring clears the deadline, and the shelves and contacts lists have a Show filter (Active, Archived, All).\n- Habits are marked by their own flag instead of the Habit label, and the Habit label setting is gone.\n- Finance: transactions and scheduled transactions use the same tags. Old finance tags move under a Finance shelf in the space Personal. The finance tag tables, the old unused tags and projects tables are removed.\n- Settings: Calendar is a subsection of Modules, one page with Holidays and Sleep & Leisure as views of one table. Bulk edit of tasks, notes and contacts picks tags.\n- Events and phone: the edit window of an event is one form with the event fields on the left and the series rules on the right and a Save button with a scope menu; the All day row is simpler; the phone calendar has short labels, an in-grid scroll and an agenda list; task and note rows in agendas are coloured by their first tag.\n- Sync: reading a contact list takes one request instead of one per card, and published lists push only the items that changed.\n- Data: three data steps run at the first start (they take a backup first): tags tables, habits as a flag, finance tags and old tables removed.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.6.0",
+   "published_at": "2026-10-24T11:43:38Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.5.1",
+   "name": "v4.5.1: Mobile, folders and page views",
+   "body": "\n- Page views: the Overview of a group, label or project is a quiet summary (open, overdue, due today, this week; a progress bar on projects), a Next row (next event and next three tasks), then what is happening (open tasks by status, overdue, deadlines needing attention) beside what belongs (labels of a group with open and overdue counts, contacts, notebook). The old card stack is gone. The Agenda view is the Secretariat list scoped to the page, 30 days ahead with overdue tasks, events and label deadlines, and no habits.\n- Kanban board restyle: title first, one meta line (due date, project, label icons) that is left out when empty, a calmer column header (status pill and count pill) and roomier spacing. Label and event icons now sit in small icon-only pills instead of loose colored glyphs, on the board, the Overview and the Agenda.\n- Phone: the header is a flat bar, the find-or-add matches sit under the title, and the bottom bar holds menu, home, add and settings.\n- Notebook: no automatic fallback to the old editor; labels and projects show their folder readme and an agenda card.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.5.1",
+   "published_at": "2026-10-23T13:21:12Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.5.0",
+   "name": "v4.5.0: Find or add, views and settings",
+   "body": "\n- Kanban cards: a short banner strip on top (the project's banner or color, else the label's), label icons next to the title and the project always as a pill; clearer card borders and a lift on hover.\n- Bulk edit of labels and projects also sets group, end date (deadline for plain labels), removes it, and archives or restores. Tables with row checkboxes get a select-all checkbox in the header.\n- Header bar: no page icon, bare sidebar and back buttons, one glass look for secondary controls, an accent quick-add and a search button on the right, and a view switch next to them. Search and New leave the sidebar; Planner and Habits leave it too and become views of Calendar (4 weeks, Day, Plan) and Tasks (List, Board, Habits). Tasks has a Board of all open tasks.\n- Home, groups and labels get three views: Overview (at a glance, labels in a group, agenda, contacts, notes), Agenda and Board. The per-label widget dashboard and Secretariat page types no longer apply to labels and groups.\n- Settings: the hub lists five pages (Account, Preferences, Organise, Modules, System); each page switches between its subsections with the header views (for example Organise: Labels, Groups, Projects, Holidays). The search box is gone. The Page type field is gone from label and group forms.\n- New window: the plus button and Ctrl+K open one window with the task or event form on the left and what is coming up (or the matches for the title you type) on the right. Contacts and labels are added from their own pages. Label and Project share one row in every form. Every header has a back chevron (to the parent page, or Home), and Home shows a home icon. The header search button is gone, the sidebar toggle of Notes sits next to the plus, active views get an underline, and Home has no views, filter or edit button.\n\n- Page header: one flat bar fixed to the top of the window at full width and 56px tall at any width, with the sidebar beneath it and its toggle first in the bar. Controls that do not fit move into a \u22ef menu; the Notes editor toolbar sits flat under it, each row on one line.\n\n- Timing tracking, kept small: the app times startup, the Radicale sync and reminder ticks, the main pages (Home, Tasks, Calendar, Contacts, Notebook) and, in the browser, the Notebook editor (opening, typing lag, change handling, saving). Only daily totals are stored in the local database for 30 days; nothing leaves the machine. The log stays quiet for a single slow moment and warns, once a day per item, only when something is slow often, much slower than the week before, or extremely slow. Settings > Logs shows a Timings table with a trend.\n\n- Notebook editor: notes now open in a new editor (Tiptap) with standard mouse, selection and arrow-key behavior, markdown shortcuts as you type (`#`, `-`, `>`, `[ ]`, `**bold**`, `> [!tip] `, and so on) and a toolbar under the header. Quote, callout, timeline, divider, tables, figures, endnotes, `[[` links, mentions and the outline are ported. Markdown is recognized the way Obsidian does it: pasted Markdown becomes blocks (headings, lists, task lists, tables, callouts), and `**bold**`, `*italic*`, `~~strike~~`, `==mark==`, `` `code` `` and links are found anywhere in a paragraph, whichever marker was typed first and however long ago. The editor stays minimal: block colors, text alignment and merged or colored table cells are dropped on the first save. Only a note with markup the editor cannot hold (raw HTML blocks) opens in the old editor; `?editor=legacy` forces it. The toolbar icons are Lucide font characters. Stored notes keep the same format, so search, links and Markdown export are unchanged. The editor bundle is built from `tools/editor-bundle` and committed.\n- Icons as text: Lucide's icon font is bundled; the `:` picker inserts the icon as a character that can be typed and pasted, and callouts draw their icons from the font.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.5.0",
+   "published_at": "2026-10-22T21:17:29Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.4.5",
+   "name": "v4.4.5: Startup no longer waits for sync",
+   "body": "\n- Fix: the first Radicale sync no longer runs before the app opens its port. With a working Radicale and many published items it could take minutes, so the deploy health check failed and `curodav-ctl update` never finished. It now runs in the background thread alongside normal use.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.4.5",
+   "published_at": "2026-10-18T18:19:23Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.4.4",
+   "name": "v4.4.4: Radicale timeout, slimmer phone header",
+   "body": "\n- Radicale: requests to the server time out after 15 seconds, so a hung Radicale can no longer block the background sync and delay shutdown or a deploy's health check.\n- Phones: the header strip is 46px tall (was 56px, or about 72px without a banner) and always as tall as its tallest control, so a wrapping row grows instead of clipping; pages without a banner use the same single row.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.4.4",
+   "published_at": "2026-10-18T17:53:51Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.4.3",
+   "name": "v4.4.3: Radicale and touch fixes",
+   "body": "\n- Radicale: when the connection fails at startup (wrong credentials or server down), the background sync no longer starts or claims to run, and a rejected login logs one clear line with the URL and user instead of a traceback.\n- Fix: events, tasks and contacts with `::` or other unsafe characters in their ID (birthday events) are stored under a safe file name, so Radicale accepts them.\n- Fix: a repeating task with no start or due date no longer publishes an invalid repeat rule.\n- Fix: in the four-week and month views, holding an event or bar for a moment lets you drag it to another day on a phone; a swipe still scrolls.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.4.3",
+   "published_at": "2026-10-18T11:51:42Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.4.2",
+   "name": "v4.4.2: Tighter repeating events",
+   "body": "\n- Repeating events: choosing \"Apply changes to\" comes first in the edit form, and while it says \"This event\" the recurrence, holiday calendar and weekend fields are locked, so saving one occurrence never changes the series. Changing the rule with \"This and following\" or \"All events\" asks for confirmation, since it rebuilds the affected events.\n- Fix: changing the rule of \"All events\" from a later occurrence no longer deletes the earlier ones; the series keeps its first date.\n- Holidays: adding, changing or removing a holiday in Settings, or changing a series' weekend or holiday settings, now updates its existing events (events moved or deleted by hand are left alone).\n- Fix: extending an open-ended series no longer copies a single renamed or relocated occurrence into the new events; a day shift that would break an every-other-week rule is refused.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.4.2",
+   "published_at": "2026-10-18T11:07:52Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.4.1",
+   "name": "v4.4.1: Per-section entry references",
+   "body": "\n- Entries: every section (the short text, each field of the kind, and each extra section) has one bibliography reference with its pages, or the page's address for a web page, shown under its text in the entry view. The general reference list stays only on entries that already have one, and the citation view still lists the entries that cite it.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.4.1",
+   "published_at": "2026-10-17T16:53:50Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.4.0",
+   "name": "v4.4.0: Notebook figures and compact menus",
+   "body": "\n- Notebook figures: the image block is now a figure with a grid of up to 12 images in 1 to 4 columns, mouse resize and drag to reorder, a caption, source line and optional \"Figure N.\" numbering edited in the block menu, and lazy-loaded downscaled images. Old image blocks load as one-image figures; Markdown export includes the caption.\n- Notebook tables: the + button is replaced by hover strips on the bottom and right edge; column, row and block menus are compact icon toolbars with short dropdowns; columns wrap between words instead of splitting them.\n- Notebook menus: the block menu uses icon rows for alignment, heading level, divider style and Duplicate, Move and Delete; the endnote menu is icon-only; the wikilink picker no longer leaves a placeholder behind.\n- Timeline: a color per timeline, the line stays between the circles when dates are shown, dates share one column width.\n- Editor fixes: a heading's handle sits level with its text; dividers are as tall as an empty block with spacing; menu changes on dividers, quotes, callouts and timelines now save and undo as one step.\n- Entries: each reference is one row with a single-choice citation dropdown and its start and end page; a + button adds another row. A reference to a web page citation takes the page's address (http or https) instead of page numbers and shows it as a link.\n- Banners: the header banner is exactly 12:1 at every desktop width (no 56 to 88px clamp); on phones it keeps a 56px minimum so the controls fit.\n- Notebook images and saving: figure pictures are kept once in an image store (a 15-photo note went from 7 MB to under 300 KB and from a 6.7 second save to 0.3 seconds); entry detection is about 45 times faster; saves send nothing when nothing changed and happen when the page is left. Existing notes convert when opened.\n- Notebook consistency: one nine-color palette for inline color, tables, quotes and timelines; one wikilink picker for the toolbar button, the slash command and `[[`; alignment only in the block menu; one icon-row style across notebook menus.\n- Editor: the dotted drop line shown while moving a block no longer stays behind after the drop, a cancelled drag or a mouse released outside the window.\n- Tests: a green run leaves no files in the temp folder.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.4.0",
+   "published_at": "2026-10-17T15:15:16Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.3.1",
+   "name": "v4.3.1: Compact banner header, entry references with pages",
+   "body": "\n- Banners: the header banner is 12:1 (the crop shape), at most 88px and at least 56px tall; header icons and buttons line up and stay on one row on phones.\n- Entries: each reference links to its citation and can carry a start and end page (migration 17).\n- Citations: a view modal; the main author sits near the top of the edit modal, other authors at the bottom, with labelled first and last name boxes. Entry and citation view modals share one sectioned layout.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.3.1",
+   "published_at": "2026-10-17T13:31:45Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.3.0",
+   "name": "v4.3.0: Mobile polish, tidier settings",
+   "body": "- Mobile: the header and bottom navbar stay put on every page and only the content scrolls. Task rows and the Sleep & Leisure table no longer overflow. In the planner, a touch hold of 250 ms starts moving an event, and a swipe still scrolls.\n- Settings: Taxonomy & Data is split back into Labels, Groups, Projects and Holidays pages; transaction tags moved to Finance accounts and frontmatter fields to Notebook settings, where Entry types and fields share one table card with a toolbar and view dropdown. Data & Maintenance is reorganised into Backups, Export and import, Cleanup, Connection and a Danger zone.\n- Logs: one thin card per distinct message with a count and a copy button; each filter shows only its own category.\n- Projects: an \"Auto labels\" field applies labels when the project is added to an item, live in the modal.\n- Contacts: Relations shows a repeating event as one row with its rule, next date and more dates.\n- Published lists: \"everything\" now includes habit tasks and leaves out archived and draft contacts.\n- Banners: crop ratio is 9:1 and the header height follows it.\n- Terminology: one Standard / Playful setting (replaces two); playful wording now also covers empty states, some toasts and the greeting.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.3.0",
+   "published_at": "2026-10-16T17:33:45Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.2.0",
+   "name": "v4.2.0: Notebook rework",
+   "body": "\n- Notebook: notes now live in generated folders (by project, then label, plus Unfiled), with gradient folder icons, a Contacts-style list per folder, pinned notes on the Notebook home, and a Back button. Folders sort by date created by default. A note has at most one label and one project (migration 10 merges extras and keeps a report).\n- Weekly Journal: one note per week (`2026-50`), grouped by year, with a week strip always visible.\n- Entries: glossary terms became entries with an editable kind (Settings > Notebook), per-kind default fields and extra boxes, dotted links with hover cards and a view modal, and a sidebar list grouped by kind.\n- Citations: more complete academic fields, a Chicago and Academia Rom\u00e2n\u0103 format setting, a folder-style list with search, filters and sort.\n- Editor: `[[` and slash wikilinks with a better picker, markdown shortcuts on already-written text, a manual Timeline block (rich title and description), more spacing between blocks, better arrow keys in tables and lists, Markdown export, and note-level undo kept.\n- Tasks: a compact read-only list grouped by project, then label; the status dropdown is the only inline editor. Transactions no longer have a status (all are posted).\n- Fixes from the audit: one empty-state component, toasts for errors, single modal window, server-side input validation, a friendly 404 page, an error log with a live view in Settings > Logs, row menus working after in-place refreshes, and the Entries header staying on one row.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.2.0",
+   "published_at": "2026-10-15T20:43:33Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.1.2",
+   "name": "v4.1.2: Add new type switch fix",
+   "body": "\n- Fixed the Add new modal: changing the data type from its dropdown did not switch the form, because the open dropdown lives outside the modal. A test now covers it.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.1.2",
+   "published_at": "2026-10-12T19:22:37Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.1.1",
+   "name": "v4.1.1: Repeating events as real events",
+   "body": "\n- Repeating events are now real events: every occurrence is its own event in a series, so each one can be edited, moved or deleted. Edit and delete ask whether the change applies to this event, this and following, or all. Dragging an occurrence moves only that one, with a toast offering to move all future ones. Open-ended series are extended automatically each day.\n- Migration 9 turns every existing repeating event (with its cancelled and moved occurrences) into a series of real events, with a copy of the database made first. Events that arrive from CalDAV or an imported file become single events.\n- Planner: the unscheduled count is gone and the All day sidebar rows show a color dot and the title.\n- Transactions: the ledger is plain rows (no section headings or fills), more compact, with edit icons on hover.\n- Notebook: pills on the Browse page are bold; a small space after headings.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.1.1",
+   "published_at": "2026-10-12T19:16:15Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.1.0",
+   "name": "v4.1.0: Ledger, editor and quick add",
+   "body": "\n- Transactions is now a monthly ledger: a month mover and an accounts filter in the header, then income, total income, expenses, total expenses, profit and savings. Transfers move money between accounts without appearing in the table. The Overview page, labels, groups and projects on transactions, and the other filters are gone; tags stay.\n- Notebook editor: minimal rounded table grips, Alt+arrow cell moves, tables fill the writing area; distinct heading sizes, numbers only in headings and more space before them; delimiter as tall as a text line; compact popover with one font and icon size; `:` icons as inline text glyphs; typing `[` opens a ranked document picker (same project, same label, then A-Z); Markdown typed live (bold, italic, strike, code).\n- Selected blocks can be deleted with Delete and dragged as a group by a grip beside the selection; dragging across list items selects the list block.\n- Planner and calendar: items that have ended turn gray by the current time; the all-day row moved into the planner sidebar as a second view; fast double clicks on next and previous week no longer repeat the same week.\n- Agenda rows: icon, title, and day and hour at the far right, no label pill, past items gray.\n- Glossary: one-line description column, custom titled text sections per term (not shown in the sidebar), references limited to citations and searchable, editor sidebar numbered, alphabetical and clickable.\n- Document properties: labels and project as two dropdowns on one row; Kind as a dropdown.\n- Quick add: a Type dropdown beside the title replaces the tabs; date and template rows are full width.\n- Mobile: Add new in the sidebar drawer; dropdowns and sheets no longer hide behind the bottom bar; dark colors for the installed app's system bars.\n- Fixed pending transaction pickers on added rows and hid empty work sessions in the task view.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.1.0",
+   "published_at": "2026-10-12T18:36:52Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.0.2",
+   "name": "v4.0.2: Finance polish and soft colors",
+   "body": "\n- Removed a stray package file that was committed with 4.0.1 by mistake.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.0.2",
+   "published_at": "2026-10-11T18:54:06Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.0.1",
+   "name": "v4.0.1: Finance polish and soft colors",
+   "body": "\n- Finance: Duplicate on every transaction row; amounts colored; dates as \"05 Apr\"; the type shown as an icon left of the description; accounts as pills with a short abbreviation set in the account form, used throughout.\n- Finance overview in two columns: one 6-month line chart (savings on its own right axis, income, expenses, profit; empty lines hidden), a spending pie, and an income pie when there is more than one income label. Average spending and cash runway shown when there is no income.\n- Transaction tags are free-standing (no group) and carry a color and icon, chosen in the Look picker and shown as pills.\n- The Look picker is a color row above a scrollable category sidebar and icon grid, covering the full Lucide library with search.\n- Light theme uses soft pastel label colors; eight new colors (coral, amber, sage, sky, violet, plum, rose, sand); thin themed scrollbars everywhere.\n- Fixed: the page scrollbar that came back on pages that scroll inside themselves (the icon library sheet was visible), bulk select in Taxonomy & Data, and scroll position lost on partial region refreshes.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.0.1",
+   "published_at": "2026-10-11T18:37:48Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v4.0.0",
+   "name": "v4.0.0: Templates, note creation and finance",
+   "body": "\n- Notebook templates: frontmatter cleanup, a Templates page, and a New note modal with a template picker (type, labels, project and frontmatter set at creation; also a Note tab in the sidebar New modal).\n- Personal finance: accounts in Settings, transactions in quick add, overview and Transactions filters (period, label, custom range) in the header bar, CSV import, tags, and a finance export in Settings.\n- Scheduled transactions: pending one-off and recurring transactions, linkable to a task, with type-dependent account rows.\n- Import and export: notes as Markdown (endnotes as footnotes), finance, citations and glossary, with a supported-data table in each dialog.\n- Event edit modal reworked: full-width recurrence, Format on its own row, \"This occurrence\" as date and time.\n- Input laws applied app-wide (labels, one font size, no spinners, equal heights, switches); full Lucide icon library with a 16px minimum.\n- Code health: db and dashboard router split into packages, numbered migrations, backend core tests, size-limit test.\n- Notebook Browse keeps the page header title weight.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v4.0.0",
+   "published_at": "2026-10-11T13:49:15Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v3.9.2",
+   "name": "v3.9.2: View modals, read-only",
+   "body": "\n- View modals are read-only: every part is a header with its information below it, no card styling and no editing. Event occurrences are cancelled, moved or restored from the event's edit modal.\n- Work sessions are rows in the edit modal (title, hours, difficulty, start and end), saved with the form's Save; the view modal only lists them.\n- Archive and Restore are one icon-only button in the edit modal's footer, and nowhere else.\n- A contact carries one label and one project; contacts are grouped by label.\n- Groups & Labels widget: no deadline, no progress bar; one \"Attention needed\" pill when a task is due this month.\n- Boxes that share a row in a modal never wrap.\n- The date picker stays open when you change month.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v3.9.2",
+   "published_at": "2026-10-10T19:49:33Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v3.9.1",
+   "name": "v3.9.1: Event format returns",
+   "body": "\n- The event form's Format dropdown (In person, Online, None) is visible again, with Location or Meeting URL beside it.\n- Recurrence Ends has an \"At project's deadline\" option when the chosen project has a deadline.\n- The contact avatar in the view modal is 70% of the banner height with a 20% top margin.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v3.9.1",
+   "published_at": "2026-10-10T17:20:12Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v3.9.0",
+   "name": "v3.9.0: Settings pages and editor polish",
+   "body": "\n- Settings: every subsection is a page again (Taxonomy & Data stays), Notebook and Frontmatter are one page, the Database, Backup and Sync cards live in Data & Maintenance, and the top of Settings shows the app banner with its version and release title.\n- Release commits and GitHub releases carry a short, catchy title; the Settings banner shows it.\n- Icons inside pills are 1.2em.\n- Notebook: the sidebar shows only the add button for its current view; the inline toolbar icons match in size; `:` opens the icon picker at once and the icons sit level with the text; block Color on text blocks colors all its text like the inline tool, with the same swatch grid; the Type column shows the type's icon, color and case.\n- A dropdown with one pick shows that item's name instead of \"1 selected\".\n- README and SECURITY brought up to date for the Notebook, Secretariat and password recovery.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v3.9.0",
+   "published_at": "2026-10-10T16:57:08Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v3.8.0",
+   "name": "v3.8.0: Taxonomy table, duplicates, recurring agenda",
+   "body": "\n- Settings > Taxonomy & Data: labels, groups, projects and holidays in one table with a view dropdown in the header; switching swaps only the rows.\n- Labels, projects and groups can be duplicated into a pre-filled create modal, and labels and projects can be archived and restored from the row.\n- UI rules audit: one search component, custom dropdowns replace native selects, modal footers, core tests.\n- Contact photo: the avatar in the contact modal opens the upload modal.\n- Sections pages hide empty sections and no longer show New document; unscheduled work rows fit two lines.\n- Secretariat section headings are larger and have no icon.\n- Calendar and contacts label filters offer groups first, then labels; picking a group filters by all its labels.\n- Agendas show a recurring event once, at its nearest date, with a repeat icon and a tooltip counting the remaining occurrences.\n- The phone status and navigation bar colors match the page background in both themes.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v3.8.0",
+   "published_at": "2026-10-10T16:57:15Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v3.7.0",
+   "name": "v3.7.0: Notebook browser, editor, tables",
+   "body": "- Notebook Browse is a table with load more, bulk edit and bulk delete, and filters that toggle on and off.\n- Editor: inline tools, text and background color, a More menu, markdown paste and block color and duplicate. Undo loads the saved document first, updates in place and keeps its history between sessions.\n- Endnotes are created from the inline toolbar, are rich text, and each has a menu to generate a citation.\n- Tables are a first-party spreadsheet-like block: merged cells, header row and column, sorting, cell colors, simple formulas (text, joining with &, comparisons, IF, AND, OR, NOT, ranges) and markdown, TSV and CSV paste and export.\n- Mentions: `@` for contacts, `$` for tasks and events and `:` for icons, in text, tables and formulas.\n- Glossary: an Auto-fill button attaches every term found in the document.\n- Properties: each Settings > Notebook field gets an input for its type and is validated when saved.\n- Search contents: find and replace across notes with a preview first, a per-note choice and a warning toast when more than five notes change.\n- One rule for floating menus and bars: they close on an outside click, Escape, or when another opens.\n- Password recovery: the recovery token is no longer shown in Settings. `curodav-ctl token` prints it (`--new` replaces it) and `curodav-ctl password-reset` uses it; a new password needs at least 8 characters.\n- Touch devices: long-press a row to select it instead of using checkboxes, and the phone status bar follows the light and dark theme.\n\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v3.7.0",
+   "published_at": "2026-10-10T13:35:00Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v3.6.0",
+   "name": "v3.6.0: Secretariat and page types",
+   "body": "- Home, groups and labels can each show as the Secretariat, Sections or a dashboard. Home defaults to the Secretariat, which hides empty sections, lists events today, tasks due today and this week on the left and other reminders on the right, shows label pills, and keeps completed tasks until the day ends.\n- Work sessions have a title, an hours estimate and a difficulty. The Planner has an Unscheduled work sidebar.\n- Contacts have a pseudonym, a role and an honorary title, and each published contact list chooses which name it syncs.\n- Task and event details describe repeats in plain words instead of the raw rule.\n- Label views list habits due today in the agenda, show eight items, and have an Archive button.\n- `./run.sh skipauth` skips the login for a local run only, and refuses to start over a stale server.\n- Date-dependent tests read the injected clock.\n\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v3.6.0",
+   "published_at": "2026-10-10T13:34:59Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v3.5.0",
+   "name": "v3.5.0: Settings modals and bulk edit",
+   "body": "\n- Settings: General, Your Profile, Notifications, Appearance, Data & Maintenance and Notebook open as modals that stay open while a setting saves. The Database, Backup and Sync status cards now sit on the main Settings page. Notebook settings split into Notebook (sidebar layout) and Frontmatter (custom fields).\n- Bulk select: buttons are icon-only with tooltips, and an Edit button changes the same fields on every selected row (tasks: status, dates, repeat, labels; contacts: label, organization, title; labels: color).\n- Habits and Contacts share one section heading; cards share title, body and footer parts; amount habits use the same check button as other habits and show their count in the row.\n- Contacts field: type a new name to create a contact straight from a task or event.\n- Password recovery: Settings shows a recovery token, and `curodav-ctl password-reset` (or `scripts/password_reset.py`) resets the login with it. Local dev builds can clear the stored login with `--dev-clear`.\n- Tests: files renamed by feature, rules about assets and templates moved to core tests, and tests that asserted on CSS, script or template text removed.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v3.5.0",
+   "published_at": "2026-10-09T19:58:14Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v3.4.0",
+   "name": "v3.4.0: Shared components, contact photos",
+   "body": "\n- Shared interface components: round radio and square checkbox, named input\n  components for every form control, one empty-state component, one pill\n  look, a shared drag-and-drop upload zone, and icon-only header buttons\n  with tooltips. Placeholder text is gone from forms (search boxes use a\n  magnifier icon instead); the contact form's address parts have labels.\n- Dropdowns: search turns on automatically above seven items, and a long\n  dropdown that can add items merges search and add-new into one box.\n- Modals keep a back-stack: Escape and Cancel walk back through the modals\n  you opened.\n- Contacts: a new contact is a hidden buffer contact from the moment the\n  form opens, so its photo can be uploaded and cropped before saving; the\n  photo can be re-cropped later from the upload modal. Tasks and events have\n  a Contacts field, and a contact lists the tasks and events it is involved\n  in.\n- Event and accent colors are checked against both themes for readability;\n  dark-theme fills are lighter, with dark text.\n- Test suite reorganized (dashboard, auth and offline-sync areas) with new\n  core tests for the interface rules.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v3.4.0",
+   "published_at": "2026-10-10T16:53:12Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v3.3.0",
+   "name": "v3.3.0: Notebook arrives",
+   "body": "\n- Added Notebook, a new block-based note-taking module (Editor.js, vendored\n  with no CDN dependency) -- a top-level nav destination with its own All\n  Documents view, organized through the existing Groups/Labels system\n  (not folders): a Notebook dashboard widget lists a label/group's\n  documents, with a \"New document\" action that pre-attaches the current\n  label and opens straight into the Editor. Document content autosaves;\n  title and delete are plain, no-JS-required forms.\n- Removed the old quick-capture `notes` feature outright (no migration --\n  nothing had real data in it) -- absorbed into Notebook instead. Its\n  router, table, and search/quick-capture/command-palette integration are\n  gone.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v3.3.0",
+   "published_at": "2026-10-10T16:53:11Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v3.2.0",
+   "name": "v3.2.0: Flairs in Appearance, direct fixes",
+   "body": "\n- Command palette and full search page: past events no longer clutter the\n  default empty-query browsing view (`exclude_past_events`, whole-day\n  cutoff) -- a real typed query still surfaces them, and the relation-\n  picker mode (for_task/for_event) is untouched.\n- Command palette rows and search-page results collapsed from two lines\n  to one: title and subtitle now sit on a single flex row with a \"\u00b7\"\n  separator, truncating the title first instead of always wrapping to a\n  second line.\n- Dropped the `.main-shell-body` `margin-bottom:6dvh` outright (and the\n  Dashboard-only `--flush` modifier that had opted just Dashboard out of\n  it) -- the same \"veil that hides content\" symptom reported for\n  Dashboard on 2026-09-24 was confirmed across Tasks/Contacts/Notes/\n  Habits too.\n- Removed the top border between contact list sections (label groups).",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v3.2.0",
+   "published_at": "2026-09-29T12:05:55Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v3.1.0",
+   "name": "v3.1.0: Flairs folders and uploads",
+   "body": "\n- The `google-calendar-flairs/` reference folder reorganized to match the\n  app's own flair-id convention: 79 photos renamed to kebab-case ids\n  ready to drop straight into an operator's `flairs_dir`, icon-only\n  assets split into `icons/`, and everything with no app equivalent into\n  `unmatched/`.\n- 24 more flair ids: 18 real event-type icons (bills, delivery, doctor,\n  flight, hotel, interview, online classes, party, photography, shopping,\n  studying, trip, tv, video call, vote, ...), `restaurant` split out of\n  `dinner` as its own id, and 8 scenery/color backgrounds (university,\n  museum, mountain, sea, sky, wood, ...).\n- Months and seasons are matched by an object's own due/start DATE, not\n  by keyword against its name -- a new month tier (`db.MONTH_BANNER_\n  SCOPES`, one tier more specific than the existing season tier) joins\n  the app's existing season fallback. Both tiers now also read an\n  operator's `flairs_dir` as their default photo source (drop `july.jpg`/\n  `summer.jpg` in directly, same as any other flair), falling back from\n  an explicit banner-editor upload on that scope.\n- New Settings > Flairs page: shows how many of the ~106 known flair ids\n  currently have a photo configured, and a bulk-upload dropzone accepting\n  a `.zip`, a whole folder, or several photos at once -- a zip's contents\n  are smart-filtered by filename at any depth, with a result summary\n  reporting anything skipped and why.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v3.1.0",
+   "published_at": "2026-09-29T08:26:19Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v3.0.0",
+   "name": "v3.0.0: Habit checkboxes and group pages",
+   "body": "- Habit/task \"mark done\" checkboxes consolidated onto one shared component:\n  the Habit Check-in widget, the Agenda widget's habit and task rows, and\n  the Calendar day-grid's all-day habit chips all now share the same\n  toggle/quantity/avoid form markup, sizing, colors, and hover styling\n  instead of four hand-rolled copies.\n- A checked-off task or habit stays visible (checked, struck through) for a\n  short grace period instead of disappearing the instant a widget re-fetches.\n- Fixed a habit check-in not refreshing sibling Dashboard widgets that\n  also showed the same habit (e.g. Habit Check-in staying stale after a\n  check-in from the Agenda widget) until a full reload.\n- Widget row title size/weight, checkbox sizing/hover, and the week\n  strip's \"today\" cell fill unified across widgets.\n- Unscheduled Work row tightened; the \"Labels in this group\" widget always\n  renders as a card grid now (Groups & Labels style), with square card\n  sizing and padding fixes.\n- \"Labels in this group\" is no longer a separate, always-pinned full-width\n  widget. A group's page now gets the same 25/50/25 layout Home has --\n  quarter-width Today, half-width At a glance/Upcoming stack, and its own\n  label list in a quarter-width third column instead.\n- Edit label / Edit group are icon-only square buttons now, pinned to the\n  right edge of the page header's actions row.\n- Contacts/Labels bulk delete now refreshes the page's live region in\n  place instead of a full reload (`CCBulkSelect`'s new `changeType`\n  option, same claim protocol every other async-CRUD mutation uses).\n- Tasks table label pills link to the label preview again, now that the\n  Labels cell is a plain read-only cell rather than an editable dropdown\n  trigger a link couldn't nest inside.\n- Event markers everywhere (label preview modal, label/project Agenda\n  cards) finished moving from a plain color dot to a colored `calendar`\n  icon (`widget_event_dot` renamed `widget_event_icon`).\n- Widget \"Limit\" field's default and its `0` (no limit) cap both lowered\n  from 20 to 8.\n- Fixed a crash opening a group's page (`TypeError: 'NoneType' object is\n  not iterable`) from an incomplete `_filtered_tasks` edit.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v3.0.0",
+   "published_at": "2026-09-28T18:06:58Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v2.9.0",
+   "name": "v2.9.0: Docker Compose deploy",
+   "body": "- Docker Compose deploy path (`deploy/docker/`): an alternative to\n  `curodav-ctl`'s systemd install, app + Radicale as containers.\n- README: app icon and screenshots, a new Docker Compose install section.\n- Fixed `uv.lock`'s workspace manifest, stale since the v2.8.0\n  `command-center` -> `curodav` rename -- `uv sync --frozen` (used by both\n  the new Docker build and `curodav-ctl`'s own install/update) was failing\n  outright with \"Missing workspace member `curodav`\".\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v2.9.0",
+   "published_at": "2026-09-28T18:06:56Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v2.8.0",
+   "name": "v2.8.0: Flairs and settings redesign",
+   "body": "- Settings notifications reworked onto its own dedicated page; accent-color\n  and banner pickers redesigned.\n- Unscheduled Work panel redesigned, plus a \"Labels in this group\" widget.\n- Row hover, header icons, and habit check-in styling standardized to one\n  shared token across the app.\n- Default banner/avatar photos restored as an operator-supplied, keyword-matched\n  \"flairs\" system instead of bundled copyrighted images (see the Wiki's\n  [Flairs](https://github.com/istorie-petru/curodav/wiki/Flairs) page).\n- Icon set reverted to Lucide stroke icons.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v2.8.0",
+   "published_at": "2026-09-27T21:00:37Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v2.7.0",
+   "name": "v2.7.0: Habits polish and audit fixes",
+   "body": "- Habits: amount habits, one Notifications settings page, per-habit reminder\n  time, compact rows with a history panel, an approved edit-modal redesign.\n- Calendar/Labels/flat-UI audit fixes merged: contrast, headers, now-line, day\n  popover, agenda, label rail titles and icon fallback, banner icon chip.\n- Typed date/time fields replace the old range picker app-wide.\n- Contacts: single label per contact, grouped rows, a real archived flag.\n- Groups: rename + member checklist, a dedicated dashboard widget.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v2.7.0",
+   "published_at": "2026-09-27T21:00:36Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v2.6.0",
+   "name": "v2.6.0: Habits rebuilt, web push",
+   "body": "- Habits rebuilt as a dedicated feature: its own page, detail view (month\n  calendar, day notes, log-a-day), amount units and avoid habits, vacation/\n  pause, strength score and insights.\n- Web Push notifications: VAPID subscriptions, a reminder scheduler for\n  events/tasks/habits/sleep, configurable reminder types and a morning digest.\n- Labels reorganized into modules: one page per label, old URLs redirect,\n  text groups get their own pages, label preview modal.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v2.6.0",
+   "published_at": "2026-09-27T21:00:35Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v2.5.0",
+   "name": "v2.5.0: Flat UI, first habits",
+   "body": "- Relative-date shorthand (Tmw/Yest), the card UI model removed app-wide in\n  favor of flat pages, icon set swapped to Material Design Icons, design\n  tokens tightened.\n- Responsive tables via container queries; image editor aspect-ratio locking.\n- Habits: first slice of the current model (a shared habit view over a\n  habit-labeled task, schedule-aware streaks, a visible heatmap).\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v2.5.0",
+   "published_at": "2026-09-27T21:00:33Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v2.4.0",
+   "name": "v2.4.0: Contacts and label polish",
+   "body": "- Contacts and label-color polish across task/event dots.\n- Modal header restyle: circular close button, banner carries into edit.\n- Labels table: grouped-row coloring and inheritance fixes.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v2.4.0",
+   "published_at": "2026-09-27T21:00:32Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v2.3.0",
+   "name": "v2.3.0: Hardened deploy, labels as membership",
+   "body": "- Deploy hardening: `curodav-ctl` install/update reliability fixes, Radicale\n  auth rate-limited via nginx.\n- \"Spaces\" reworked into a labels-as-membership model (superseded again in\n  2.6 by the label-modules rework).\n- Published Lists gained negative (exclude) label filtering.\n- Contact photos served transcoded to WebP regardless of source format.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v2.3.0",
+   "published_at": "2026-09-27T21:00:30Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v2.2.0",
+   "name": "v2.2.0: One-command phone sync deploy",
+   "body": "- `curodav-ctl` automates the DAVx5/Radicale public-access setup end to end.\n- Published Lists' public URL fixed.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v2.2.0",
+   "published_at": "2026-09-27T21:00:29Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v2.1.0",
+   "name": "v2.1.0: Settings reshuffle",
+   "body": "- Settings reorganized: a merged Data & Maintenance hub, holidays and sleep/\n  leisure time blocks moved onto the grouped-list + modal pattern.\n- Kanban drag-and-drop, a reworked Calendar/Planner, Contacts field parity\n  work, the bulk-actions bar relocated out of table headers.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v2.1.0",
+   "published_at": "2026-09-27T21:00:27Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v2.0.0",
+   "name": "v2.0.0: Audit gate closed",
+   "body": "- The audit-fixes gate that closed out the 1.x series: a large pass of UI/UX\n  fixes across Calendar, Dashboard, banners, published lists, and Settings.\n- Deploy scaffolding for public CalDAV/CardDAV access (Cloudflare Tunnel +\n  Radicale + nginx).\n- README rewritten for first-time installers.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v2.0.0",
+   "published_at": "2026-09-27T21:00:26Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v1.9.0",
+   "name": "v1.9.0: Paged tasks table",
+   "body": "- Tasks table pagination.\n- The Schedule module and its University Space section removed entirely\n  (superseded by ordinary recurring Calendar events with odd/even-week\n  support, shipped in 1.6).\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v1.9.0",
+   "published_at": "2026-09-27T21:00:24Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v1.8.0",
+   "name": "v1.8.0: Trust and offline",
+   "body": "- Offline-first PWA: installable app shell, a local IndexedDB mirror and\n  write path, and tombstone garbage collection for the sync engine.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v1.8.0",
+   "published_at": "2026-09-27T21:00:23Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v1.7.0",
+   "name": "v1.7.0: Views and navigation",
+   "body": "- Information architecture rework: dedicated Today and Week planning\n  surfaces (both later folded back into the Dashboard and Calendar once\n  those covered the same ground \u2014 see 1.9's notes and the Wiki's\n  [Calendar](https://github.com/istorie-petru/curodav/wiki/Features-Calendar) page).\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v1.7.0",
+   "published_at": "2026-09-27T21:00:22Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v1.6.0",
+   "name": "v1.6.0: Schedule and recurrence",
+   "body": "- Configurable recurrence terminology, manual per-occurrence recurrence\n  exceptions, generalized holiday calendars, classes linked as project\n  labels.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v1.6.0",
+   "published_at": "2026-09-27T21:00:20Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v1.5.0",
+   "name": "v1.5.0: Deadlines versus work time",
+   "body": "- The deadline-vs-work-allocation distinction: a task's due date and its\n  scheduled work sessions are explicitly separate concepts.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v1.5.0",
+   "published_at": "2026-09-27T21:00:19Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v1.4.0",
+   "name": "v1.4.0: Work allocations and the project week",
+   "body": "- Work allocations (scheduled work sessions) and the project week calendar.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v1.4.0",
+   "published_at": "2026-09-27T21:00:17Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v1.3.0",
+   "name": "v1.3.0: Labels become projects",
+   "body": "- The project-enabled label stack: a project is a label with a date range,\n  not a separate entity.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v1.3.0",
+   "published_at": "2026-09-27T21:00:16Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v1.2.0",
+   "name": "v1.2.0: Task model settled",
+   "body": "- The task model settled: flat tasks plus work allocations, subtasks\n  removed outright.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v1.2.0",
+   "published_at": "2026-09-27T21:00:15Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v1.1.0",
+   "name": "v1.1.0: Derived task states",
+   "body": "- Virtual and derived task states (later replaced by the simpler, purely\n  temporal derivation described in the Wiki's\n  [Tasks](https://github.com/istorie-petru/curodav/wiki/Features-Tasks) page).\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v1.1.0",
+   "published_at": "2026-09-27T21:00:13Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v1.0.0",
+   "name": "v1.0.0: First stable release",
+   "body": "- First stable release of the FastAPI webapp as the sole client: home\n  dashboard, calendar, tasks, contacts, habits, and the universal label\n  system.\n",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v1.0.0",
+   "published_at": "2026-09-27T21:00:12Z",
+   "assets": []
+  }
+ ],
+ "sdk": []
+}
