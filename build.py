@@ -39,6 +39,7 @@ def bullets(body,n=5):
             if ":" in t and len(lead)<=45: t=lead
             elif m: t=m.group(1).rstrip(".")
             elif len(t)>170: t=t[:170].rsplit(" ",1)[0]+"..."
+            if E(t) in out: continue
             out.append(E(t))
         if len(out)>=n: break
     return out
@@ -79,6 +80,9 @@ for key,name,what,path in APPS:
     cards+=(f'<a class="card app" href="{E(url or SDK_RELEASES)}"><span class="ico">{svg(path)}</span>'
             f'<span class="name">{name}</span><span class="what">{what}</span>{state}</a>')
 
+THEMES=[("Fidelity","#f2f4f7","#fff","#159F51","#1d1d1f"),("Nord","#e5e9f0","#f2f4f8","#5e81ac","#2e3440"),("Gruvbox","#f2e5bc","#fbf1c7","#d79921","#3c3836"),("Black","#000","#0e0e0f","#159F51","#f5f5f7"),("White","#fff","#f4f4f6","#159F51","#1d1d1f")]
+themes="".join(f'<div class="theme" style="background:{b};color:{f}"><span class="panel" style="background:{e}"></span><span class="dot" style="background:{a}"></span><span class="tn">{n}</span></div>' for n,b,e,a,f in THEMES)
+
 page_html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Curodav · Curate what's yours</title><meta name="description" content="Curodav keeps your files, notes, tasks, books and music on a server you run.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#3e3e3e" media="(prefers-color-scheme: dark)">
@@ -90,6 +94,17 @@ page_html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta n
 <h2>Releases</h2>
 <div class="releases">{webcard}<div class="apps">{cards}</div></div>
 <p class="links"><a href="{WIKI}/Android-Apps">Install and pair the Android apps</a></p>
+<h2>Five themes</h2>
+<p class="intro lead">Since 5.2 Curodav comes in Fidelity, Nord, Gruvbox, Black and White, each with light and dark where it makes sense and its own accent colours. Pick one in Settings, Appearance.</p>
+<div class="themes">{themes}</div>
+<h2>What is inside</h2>
+<ul class="feat">
+<li><b>Notes</b> in Markdown, with citations, endnotes, glossary and links between notes.</li>
+<li><b>Files and Explorer</b>: one tree for your files, with viewers, music and pictures.</li>
+<li><b>Library</b> of books, films and music, with a reader for EPUB, PDF and comics.</li>
+<li><b>Tasks, calendar and University</b>: a timetable with odd and even weeks, exams and homework.</li>
+<li><b>Accounts</b>: an encrypted KeePass vault, never reachable from the API.</li>
+</ul>
 <h2>Privacy and licence</h2>
 <section class="prose plain">
 <p>Your data stays on your server, and there is no Curodav server for it to be sent to. Neither this site nor the apps use analytics, trackers or cookies. Book details and film posters are looked up from public sources only when you ask.</p>

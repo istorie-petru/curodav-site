@@ -1,6 +1,30 @@
 {
  "web": [
   {
+   "tag_name": "v5.2.1",
+   "name": "v5.2.1: A timetable that saves",
+   "body": "\n- Academic timetable: a class that two week types share (odd and even weeks in the same timeslot) is drawn as one cell split along its diagonal, odd weeks top left and even weeks bottom right. The grid's hour lines now follow the hour labels at any height, the first label is no longer cut off, and the \"Ahead\" strip is gone (the list stays).\n- Academic timetable: adding or editing a weekly class applies to every class from the semester start, so an edit is no longer refused once the class end date has passed. The same weekday and weeks change the classes where they are (notes and attendance stay); another day or weeks rebuild them and ask before dropping notes or attendance.\n- Saving a weekly class: a class made up on another day no longer changes what the slot says or shifts the other classes, saving twice no longer moves a class twice, editing a slot twice no longer brings its earlier half back, and a window opened before an edit finds its slot. Refusals say why.\n- Windows that edit a whole object (a class slot, a semester, a discipline and others) keep a change in a buffer: nothing is saved until Done, a refused save keeps the window open with what was typed, and leaving without Done asks to discard. A change that would drop notes asks first and Done waits for the answer.\n- A start and end time keep their length when the start moves: a 6:00 to 8:00 class moved to start at 8:00 ends at 10:00 instead of reporting an error.\n- A class's window opens the move dialog from its \"When\" row and the weekly slot from its \"Repeats\" row.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.2.1",
+   "published_at": "2026-12-02T15:33:07Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.2.0",
+   "name": "v5.2.0: A new look, in five themes",
+   "body": "\n- Themes: Settings, Appearance has a Theme (Fidelity, Nord, Gruvbox, Black, White) next to the Mode (system, light, dark). Black is always dark and White always light. Each theme has its own accent colours and a Custom hex colour; tag and event colours take the theme's palette.\n- Settings: four groups (General, Apps, Connections, Data); Core and Modules split; backups and activity folded into Data and Connections; Library settings split into Reader, Word lookups and Find details; notifications regrouped.\n- Visual rework: overdue and due-soon pills, \"from ... to ...\" dates, accent-gradient headers, an avatar menu in every header, Home keeps only the Secretariat. Flairs and seasonal banners are gone and defaults are neutral.\n- The widget dashboard is removed (stored widget rows stay in the database).\n- Explorer: a root split into Collections (managed) and Home (yours), Applications with no subfolders, Music and Pictures as applications, new folder and page icons, Library as type folders with an editable table, volumes for folders shared through Syncthing.\n- Speed: the file tree is rebuilt only when data changed, page helpers share one connection, per-item queries are batched; every page reports Server-Timing (`?timing=1` shows a badge).\n- Editor: the slash menu follows scrolling, code is guessed by language, Markdown view colours only the selection, heading 4 and 5 in the menus.\n- Docker: the Radicale container writes its own password file, so `docker compose up -d --build` is the only step; the wiki has Windows PowerShell steps.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.2.0",
+   "published_at": "2026-12-02T14:09:17Z",
+   "assets": []
+  },
+  {
+   "tag_name": "v5.1.6",
+   "name": "v5.1.6: Tidy your shelves",
+   "body": "\n- Explorer, books: the book folder is a table whose title, author, year and publisher are edited in place. A bar at the foot of the folder edits the selected books together (set details, tidy titles that are file names, swap title and author, find details online, delete), with undo. The view menu filters by what is missing. The information pane edits every detail.\n- Find details online reads the ISBN inside a file, asks Open Library and Google Books (a new source, with an optional free key in Settings, Library; searched titles are sent to Google) and shows what was found for review before anything changes.\n- Find details checks answers against the first one to five pages of the book (ISBN, title page lines, author). Settings, Library, Find details runs it over every book with something missing, fills empty covers and authors from sure matches (can be switched off) and keeps the rest for review. It replaces \"Find missing covers and authors\".\n- Explorer: an entry with a file has Read as its main button, and a double click opens the reader. Library has a Pictures folder with the pictures from Pineart.\n- Phone app Plack: `/api/v1` can browse trending and popular titles from the lookup sources, search them and add a result to the library with its status and rating.\n- Online lyrics: when LRCLIB has no record with the same album and length, the song is searched by artist and title; timed lines are taken only from a recording of about the same length. The phone app can read whether online lyrics are allowed.",
+   "html_url": "https://github.com/istorie-petru/curodav/releases/tag/v5.1.6",
+   "published_at": "2026-12-01T16:41:26Z",
+   "assets": []
+  },
+  {
    "tag_name": "v5.1.5",
    "name": "v5.1.5: Pineart comes along",
    "body": "\n- Pineart sync: Settings, Syncthing takes Pineart's data folder as a third folder, receive only. New pictures, keywords, boards, links and graph rules come into Art on their own, and a change made in Pineart comes over unless the same thing was changed in Curodav. Deletions in Pineart are not carried over, and Pineart's password is never taken.\n- Art for the phone: `/api/v1` can edit pictures, keywords, categories, graph rules, boards, links and the profile, crop and add versions, use the bin and list look-alike pictures. A new link's title and cover are looked up from public addresses only.\n- Phone apps: one Curodav Mini token replaces the Files, Notes and Productivity ones.",
@@ -673,5 +697,35 @@
    "assets": []
   }
  ],
- "sdk": []
+ "sdk": [
+  {
+   "tag_name": "v1.0.0",
+   "name": "v1.0.0: Curodav on your phone",
+   "body": "\nThe first public release of the Curodav Android apps. They need Curodav server 5.1.6 or newer.\n\n- Curodav Mini: browse, upload and edit files; write notes in Markdown, offline too; tasks, events and habits with an agenda; reminders; Agenda, Month, Habits and Notes widgets.\n- Curodav Plack: the library with downloads, a reader for EPUB, MOBI, AZW3, FB2, PDF and comics, highlights and bookmarks, reading time and statistics, tracking by status, adding titles from trending, popular and search lists, and a Continue reading widget.\n- Curodav Sound: a home page that plays with one tap, music browsing and search, background playback, queue, playlists and collections, synced lyrics, equaliser, sleep timer, downloads, listening statistics and a player widget.\n- Curodav Pineart: a picture feed, boards, links, keywords with categories and a graph, a mode for sensitive pictures, and saving pictures shared from other apps.\n- All four: connect with one QR code, Material 3 themes with a colour and icon per app, and a clear strip when the phone is offline.\n",
+   "html_url": "https://github.com/istorie-petru/curodav-sdk/releases/tag/v1.0.0",
+   "published_at": "2026-12-01T16:41:53Z",
+   "assets": [
+    {
+     "name": "curodav-mini-1.0.0.apk",
+     "browser_download_url": "https://github.com/istorie-petru/curodav-sdk/releases/download/v1.0.0/curodav-mini-1.0.0.apk"
+    },
+    {
+     "name": "curodav-pineart-1.0.0.apk",
+     "browser_download_url": "https://github.com/istorie-petru/curodav-sdk/releases/download/v1.0.0/curodav-pineart-1.0.0.apk"
+    },
+    {
+     "name": "curodav-plack-1.0.0.apk",
+     "browser_download_url": "https://github.com/istorie-petru/curodav-sdk/releases/download/v1.0.0/curodav-plack-1.0.0.apk"
+    },
+    {
+     "name": "curodav-sound-1.0.0.apk",
+     "browser_download_url": "https://github.com/istorie-petru/curodav-sdk/releases/download/v1.0.0/curodav-sound-1.0.0.apk"
+    },
+    {
+     "name": "THIRD_PARTY_NOTICES.md",
+     "browser_download_url": "https://github.com/istorie-petru/curodav-sdk/releases/download/v1.0.0/THIRD_PARTY_NOTICES.md"
+    }
+   ]
+  }
+ ]
 }
